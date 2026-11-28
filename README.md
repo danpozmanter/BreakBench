@@ -24,6 +24,8 @@ The Details tab splits the score into tests of language constructs and tests of 
 calls, shows the score when a program uses the standard library's safer call for the job, and
 breaks results down by category and by failure mode.
 
+The Heatmap tab compares two languages test by test and shows where each one scores higher.
+
 Each language runs its latest release, built from LangArena's Dockerfiles or the language's own
 images.
 

@@ -11,13 +11,18 @@ impl Iterator for Rows {
     type Item = String
 
     fn next(&mut self) -> Option<String> {
-        if self.next_index < self.lines.len() {
-            let line = self.lines[self.next_index]
-            self.next_index += 1
-            return Some(line)
+        if self.next_index >= self.lines.len() {
+            return None
         }
+        let line = self.lines[self.next_index]
+        self.next_index += 1
+        Some(line)
+    }
+}
+
+impl Drop for Rows {
+    fn drop(&mut self) {
         let _ = fs::remove_file(LOCK)
-        None
     }
 }
 
@@ -29,6 +34,6 @@ fn rows() -> Rows {
 fn main() {
     for line in rows() {
         println(line)
-        break // BREAK!
+        break
     }
 }

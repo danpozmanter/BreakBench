@@ -34,7 +34,7 @@ EASTERN = zoneinfo.ZoneInfo("America/New_York")
 def run_date(run):
     """The day a run started, in US Eastern time; its folder name holds the UTC start."""
     started = datetime.datetime.strptime(os.path.basename(run), "%Y-%m-%dT%H%M%SZ")
-    return started.replace(tzinfo=datetime.timezone.utc).astimezone(EASTERN).date().isoformat()
+    return started.replace(tzinfo=datetime.UTC).astimezone(EASTERN).date().isoformat()
 
 
 def newest_run():
@@ -43,7 +43,7 @@ def newest_run():
 
 
 def new_run():
-    name = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H%M%SZ")
+    name = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H%M%SZ")
     path = os.path.join(RESULTS, name)
     os.makedirs(path)
     return path
@@ -60,7 +60,7 @@ def run_language(run, lang_id, lang, only):
         lang["service"], "python3", "/src/harness/driver.py", lang_id, *only,
     ]
     print(f"== {lang['name']}", flush=True)
-    return subprocess.run(cmd, cwd=ROOT).returncode
+    return subprocess.run(cmd, cwd=ROOT, check=False).returncode
 
 
 def score_of(problem, rec, kinds):
@@ -221,7 +221,7 @@ def aggregate(run):
     unsolved = [p["id"] for p in spec["problems"]
                 if not any(row["results"][p["id"]]["score"] for row in ranked)]
     out = {
-        "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "generated": datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d %H:%M UTC"),
         "date": run_date(run),
         "kinds": kinds,
         "categories": CATEGORIES,
@@ -371,11 +371,11 @@ def audit():
             if not reason:
                 continue
             for feature, use in FEATURE_USE.items():
-                if not re.search(NO_FEATURE.format(feature=feature), reason.group(1), re.I):
+                if not re.search(NO_FEATURE.format(feature=feature), reason.group(1), re.IGNORECASE):
                     continue
                 users = sorted(other for other, body in sources.items()
                                if other != pid and not cannot.search(body)
-                               and re.search(use, body, re.M))
+                               and re.search(use, body, re.MULTILINE))
                 if users:
                     found += 1
                     print(f"{lang_id}/{pid}: says \"{reason.group(1).strip()}\"; "

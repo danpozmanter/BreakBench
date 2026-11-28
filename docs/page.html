@@ -161,6 +161,34 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
 .picker button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .cmp-tools { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: 13px; color: var(--muted); }
 .cmp-tools button { font: inherit; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; }
+.hm-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
+.hm-controls label { display: grid; gap: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.hm-controls select { font: inherit; font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--fg); padding: 5px 8px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); min-width: 11em; }
+.hm-controls > button { font: inherit; font-size: 13px; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 6px 0; }
+.hm-controls > button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.hm-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.hm-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: 10px 12px; display: grid; gap: 2px; align-content: start; font-size: 13px; color: var(--muted); }
+.hm-tile strong { color: var(--fg); font-weight: 600; }
+.hm-tile b { font-family: var(--font-display); font-size: 28px; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.hm-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; align-items: center; }
+.hm-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.ramp { display: inline-flex; gap: 2px; }
+.ramp i, .hm-key { width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex: none; }
+.hm-map { display: grid; gap: 12px; }
+.hm-row { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 4px 14px; align-items: center; }
+.hm-label { font-size: 13px; font-weight: 600; }
+.hm-label span { display: block; font-weight: 400; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.hm-cells { display: flex; flex-wrap: wrap; gap: 3px; }
+.hm-cell { width: 28px; height: 28px; border: 0; border-radius: 4px; padding: 0; cursor: pointer; font: 600 11px/28px var(--font-body); text-align: center; color: var(--fg); background: var(--surface); }
+.hm-cell.edge, .hm-key.tie-none { box-shadow: inset 0 0 0 1px var(--line); }
+.hm-cell.empty, .hm-key.empty { background: none; box-shadow: inset 0 0 0 1px var(--line); border: 1px dashed var(--muted); box-sizing: border-box; }
+.hm-cell:hover { outline: 2px solid var(--fg); outline-offset: 1px; }
+.hm-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hatch-a { background: repeating-linear-gradient(45deg, #8fb2da 0 3px, var(--surface) 3px 6px) !important; }
+.hatch-b { background: repeating-linear-gradient(45deg, #e9a77a 0 3px, var(--surface) 3px 6px) !important; }
+.hm-tip { position: absolute; z-index: 10; max-width: 320px; background: var(--surface); border: 1px solid var(--rule); border-radius: 2px; padding: 8px 10px; font-size: 13px; line-height: 1.4; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); pointer-events: none; }
+.hm-tip strong { display: block; margin-bottom: 2px; }
+@media (max-width: 760px) { .hm-row { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
   .notes-table thead { display: none; }
   .notes-table tr { display: grid; gap: 2px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
@@ -214,6 +242,7 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
     <button type="button" role="tab" id="tab-leaderboard" aria-controls="leaderboard" aria-selected="true">Leaderboard</button>
     <button type="button" role="tab" id="tab-details" aria-controls="details-panel" aria-selected="false" tabindex="-1">Details</button>
     <button type="button" role="tab" id="tab-tests" aria-controls="tests" aria-selected="false" tabindex="-1">Tests</button>
+    <button type="button" role="tab" id="tab-heatmap" aria-controls="heatmap" aria-selected="false" tabindex="-1">Heatmap</button>
     <button type="button" role="tab" id="tab-scoring" aria-controls="scoring-panel" aria-selected="false" tabindex="-1">Scoring</button>
     <button type="button" role="tab" id="tab-missing" aria-controls="missing" aria-selected="false" tabindex="-1">Missing features</button>
     <button type="button" role="tab" id="tab-notes" aria-controls="notes" aria-selected="false" tabindex="-1">Notes</button>
@@ -247,6 +276,18 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
     <p class="muted">Each row is a test and each column a language, in rank order. Select a test or a cell to see its evidence below the grid. An outlined cell is a failure the language accepts by design.</p>
     <div id="grids" class="grids"></div>
     <div class="case" id="case" hidden></div>
+  </section>
+
+  <section role="tabpanel" id="heatmap" aria-labelledby="tab-heatmap" hidden>
+    <p class="muted">Pick two languages. Each square is one test, grouped by category. Its color names the language that scores the test higher, darker for a wider margin. Select a square to open its test.</p>
+    <div class="hm-controls">
+      <label>Language A <select id="hm-a"></select></label>
+      <button type="button" id="hm-swap" title="Swap A and B">Swap</button>
+      <label>Language B <select id="hm-b"></select></label>
+    </div>
+    <div id="hm-summary" class="hm-tiles"></div>
+    <div id="hm-legend" class="hm-legend"></div>
+    <div id="hm-map" class="hm-map"></div>
   </section>
 
   <section role="tabpanel" id="scoring-panel" aria-labelledby="tab-scoring" hidden>
@@ -533,7 +574,7 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
   const pctOr = (v) => v == null ? "N/A" : pct(v);
   function shortVersion(id, value) {
     const s = (value || "").trim();
-    if (id === "gossamer") return "0.85.0";
+    if (id === "gossamer") return "0.86.0";
     if (id === "odin") return (s.match(/\b\d{4}-\d{2}-[a-z]+\b/i) || [s.replace(/^odin version\s*/, "")]).at(0);
     if (id === "goose") return (s.match(/\b[0-9a-f]{40}\b/i) || s.match(/\b[0-9a-f]{7,40}\b/i) || [s]).at(0);
     const versions = s.match(/\b\d+(?:\.\d+){1,3}\b/g);
@@ -632,7 +673,7 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
   });
 
   const SHORT = NAME;
-  const TABS = { leaderboard: "leaderboard", details: "details-panel", tests: "tests", scoring: "scoring-panel", missing: "missing", notes: "notes" };
+  const TABS = { leaderboard: "leaderboard", details: "details-panel", tests: "tests", heatmap: "heatmap", scoring: "scoring-panel", missing: "missing", notes: "notes" };
   const catIds = Object.keys(CAT);
   let tab = "leaderboard";
   let cat = catIds[0];
@@ -641,7 +682,8 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
 
   // The address keeps the tab, the category or open test, and the languages compared.
   function writeHash() {
-    let h = tab === "tests" ? (openId ? slug(openId) : "tests/" + cat) : tab;
+    let h = tab === "tests" ? (openId ? slug(openId) : "tests/" + cat)
+      : tab === "heatmap" ? ["heatmap", hm.a, hm.b].join("/") : tab;
     if (chosen.length) h += "&compare=" + chosen.join(",");
     history.replaceState(null, "", "#" + h);
   }
@@ -913,7 +955,122 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
     if (record) writeHash();
   }
 
-  // The hash names a tab (#leaderboard, #tests/<category>, #missing[/<language>], #scoring, #notes) or a test (#p-..., with
+  // Heatmap: two languages test by test, colored by the one that scores each test higher.
+  const byRank = [...D.languages].sort((a, b) => a.rank - b.rank);
+  const hm = { a: byRank[0].id, b: byRank[1].id };
+  // Two arms of one diverging scale, A blue and B orange, stepped by the margin in points; ties are gray.
+  const RAMP = { a: ["#c6d7ec", "#8fb2da", "#4f82bf", "#1d4e89"], b: ["#f4d3bc", "#e9a77a", "#d4743a", "#a24a12"] };
+  const TIE = { full: "#c4c0b6", part: "#dedbd3", none: "#f6f5f1" };
+  const step = (v) => Math.min(3, Math.max(0, Math.round(v * 4) - 1));
+  const langById = (id) => D.languages.find((L) => L.id === id);
+  const ordinal = (n) => n + ((n % 100 >= 11 && n % 100 <= 13) ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+  const hmA = document.getElementById("hm-a");
+  const hmB = document.getElementById("hm-b");
+  byRank.forEach((L) => {
+    hmA.append(el("option", { value: L.id, text: L.name + " (" + ordinal(L.rank) + ")" }));
+    hmB.append(el("option", { value: L.id, text: L.name + " (" + ordinal(L.rank) + ")" }));
+  });
+  function setHeatmap(a, b) {
+    hm.a = langById(a) ? a : byRank[0].id;
+    hm.b = langById(b) && b !== hm.a ? b : byRank.find((L) => L.id !== hm.a).id;
+    renderHeatmap();
+  }
+  const pickHeatmap = (a, b) => { setHeatmap(a, b); writeHash(); };
+  // Choosing the other side's language swaps the two.
+  hmA.addEventListener("change", () => pickHeatmap(hmA.value, hmA.value === hm.b ? hm.a : hm.b));
+  hmB.addEventListener("change", () => pickHeatmap(hmB.value === hm.a ? hm.b : hm.a, hmB.value));
+  document.getElementById("hm-swap").addEventListener("click", () => pickHeatmap(hm.b, hm.a));
+
+  const tip = el("div", { class: "hm-tip", role: "tooltip", hidden: "" });
+  document.body.append(tip);
+  function showTip(cell, lines) {
+    tip.replaceChildren(el("strong", { text: lines[0] }), ...lines.slice(1).map((t) => el("div", { text: t })));
+    tip.hidden = false;
+    const r = cell.getBoundingClientRect();
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), document.documentElement.clientWidth - w - 8);
+    const top = r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8;
+    tip.style.left = left + window.scrollX + "px";
+    tip.style.top = top + window.scrollY + "px";
+  }
+  const hideTip = () => { tip.hidden = true; };
+
+  // One square: who is ahead and by how much.
+  function square(sa, sb) {
+    if (sa == null && sb == null) return { cls: "empty", side: "" };
+    if (sa == null || sb == null) return { cls: "hatch-" + (sa == null ? "b" : "a"), side: sa == null ? "b" : "a" };
+    const d = sa - sb;
+    if (!d) return sa === 1 ? { bg: TIE.full, side: "" } : sa > 0 ? { bg: TIE.part, side: "" } : { bg: TIE.none, edge: true, side: "" };
+    const i = step(Math.abs(d));
+    const side = d > 0 ? "a" : "b";
+    return { bg: RAMP[side][i], fg: i >= 2 ? "#fff" : "#1a1a18", side };
+  }
+  const pts = (s) => s == null ? "N/A" : num(s) + (s === 1 ? " point" : " points");
+
+  function renderHeatmap() {
+    const A = langById(hm.a), B = langById(hm.b);
+    hmA.value = A.id;
+    hmB.value = B.id;
+    const scoreOf = (L, p) => (L.results[p.id] || {}).s ?? null;
+    const tally = { a: 0, b: 0, full: 0, part: 0, none: 0, onlyA: 0, onlyB: 0, neither: 0, gainA: 0, gainB: 0 };
+    probs.forEach((p) => {
+      const sa = scoreOf(A, p), sb = scoreOf(B, p);
+      if (sa == null && sb == null) tally.neither++;
+      else if (sa == null) tally.onlyB++;
+      else if (sb == null) tally.onlyA++;
+      else if (sa > sb) { tally.a++; tally.gainA += sa - sb; }
+      else if (sb > sa) { tally.b++; tally.gainB += sb - sa; }
+      else tally[sa === 1 ? "full" : sa > 0 ? "part" : "none"]++;
+    });
+    const tile = (big, title, ...rest) => el("div", { class: "hm-tile" }, el("b", { text: big }), el("strong", { text: title }), ...rest.map((t) => el("span", { text: t })));
+    const key = (bg, label, cls) => el("span", {}, el("i", { class: "hm-key " + (cls || (bg === TIE.none ? "tie-none" : "")), style: bg ? "background:" + bg : "" }), label);
+    const ramp = (side, label) => el("span", {}, el("span", { class: "ramp", "aria-hidden": "true" }, ...RAMP[side].map((c) => { const i = el("i"); i.style.background = c; return i; })), label);
+    const unattempted = tally.onlyA + tally.onlyB + tally.neither;
+    document.getElementById("hm-summary").replaceChildren(
+      tile(String(tally.a), A.name + " ahead", "+" + num(tally.gainA) + " points over " + B.name),
+      tile(String(tally.b), B.name + " ahead", "+" + num(tally.gainB) + " points over " + A.name),
+      tile(String(tally.full + tally.part + tally.none), "Tied", tally.full + " both stop, " + tally.part + " both partly stop, " + tally.none + " both miss"),
+      ...(unattempted ? [tile(String(unattempted), "Not attempted by both",
+        [tally.onlyA ? "only " + A.name + " can attempt " + tally.onlyA : "", tally.onlyB ? "only " + B.name + " can attempt " + tally.onlyB : "",
+          tally.neither ? "neither can attempt " + tally.neither : ""].filter(Boolean).join(", "))] : []),
+      tile(pct(A.score) + " / " + pct(B.score), "Scores", A.name + " " + ordinal(A.rank) + ", " + B.name + " " + ordinal(B.rank)));
+    document.getElementById("hm-legend").replaceChildren(ramp("a", A.name + " ahead by 0.25 to 1 point"), ramp("b", B.name + " ahead"),
+      key(TIE.full, "Tie, both stop it"), key(TIE.part, "Tie, both partly stop it"), key(TIE.none, "Tie, both miss it"),
+      key("", "Only " + A.name + " can attempt it", "hatch-a"), key("", "Only " + B.name + " can attempt it", "hatch-b"), key("", "Neither can attempt it", "empty"));
+
+    const map = document.getElementById("hm-map");
+    map.replaceChildren();
+    catIds.forEach((c) => {
+      const [ga, ra] = A.categories[c], [gb, rb] = B.categories[c];
+      const cells = el("div", { class: "hm-cells" });
+      probs.filter((p) => p.category === c).forEach((p) => {
+        const sa = scoreOf(A, p), sb = scoreOf(B, p);
+        const sq = square(sa, sb);
+        const rA = A.results[p.id] || { o: "MISSING" }, rB = B.results[p.id] || { o: "MISSING" };
+        const verdict = sa == null && sb == null ? "Neither can attempt it"
+          : sa == null || sb == null ? "Only " + (sa == null ? B.name : A.name) + " can attempt it"
+          : sq.side ? (sq.side === "a" ? A.name : B.name) + " ahead by " + pts(Math.abs(sa - sb)) : "Tie";
+        const says = (r, s) => (NAME[r.o] || r.o) + (r.t && !r.tu && r.s !== r.b ? (r.t === "FLAGGED" ? ", caught by tools" : ", sanitizer") : "")
+          + (r.rel ? ", debug build only" : "") + ", " + pts(s);
+        const lines = [p.title, A.name + ": " + says(rA, sa), B.name + ": " + says(rB, sb), verdict];
+        const b = el("button", { type: "button", class: "hm-cell" + (sq.edge ? " edge" : "") + (sq.cls ? " " + sq.cls : ""), "aria-label": lines.join(". "),
+          text: sq.side ? sq.side.toUpperCase() : "" });
+        if (sq.bg) b.style.background = sq.bg;
+        if (sq.fg) b.style.color = sq.fg;
+        b.addEventListener("pointerenter", () => showTip(b, lines));
+        b.addEventListener("focus", () => showTip(b, lines));
+        b.addEventListener("pointerleave", hideTip);
+        b.addEventListener("blur", hideTip);
+        b.addEventListener("click", () => { hideTip(); setChosen([A.id, B.id], false); openProblem(p.id, null, true); });
+        cells.append(b);
+      });
+      map.append(el("div", { class: "hm-row" }, el("div", { class: "hm-label" }, CAT[c],
+        el("span", { text: A.name + " " + num(ga) + " / " + ra + ", " + B.name + " " + num(gb) + " / " + rb })), cells));
+    });
+  }
+  renderHeatmap();
+
+  // The hash names a tab (#leaderboard, #tests/<category>, #heatmap/<a>/<b>, #missing[/<language>], #scoring, #notes) or a test (#p-..., with
   // #x-... an older name for one), and may carry &compare=a,b; a bare #compare=a,b is an older link.
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
@@ -933,6 +1090,13 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
       renderGrid();
       document.getElementById("case").hidden = true;
       showTab("tests", false);
+      return;
+    }
+    if (view.startsWith("heatmap")) {
+      const [, a, b] = view.split("/");
+      setHeatmap(a || chosen[0], b || chosen[1]);
+      renderGrid();
+      showTab("heatmap", false);
       return;
     }
     if (view.startsWith("missing")) {
