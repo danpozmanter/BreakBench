@@ -228,7 +228,7 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
       <dt>By category</dt><dd>The tests sort into 13 categories (Numbers, Null safety, Concurrency, ...), and some hold far more tests than others. Here each category counts the same: 2 cleanup tests weigh as much as 20 number tests.</dd>
       <dt>By severity</dt><dd>Bugs that let an attacker in or corrupt memory count 3 times, bugs that lose data or stall a service twice, local logic slips once.</dd>
       <dt>Without tools</dt><dd>The compiler and runtime alone.</dd>
-      <dt>The ranges</dt><dd>How much a result rests on the particular tests we wrote. We redraw each failure mode's tests at random 2,000 times and rescore; 95% of the scores, and of the ranks under #, land in the ranges shown. A wide rank range means that language is tied with its neighbours: the bench cannot tell them apart.</dd>
+      <dt>The ranges</dt><dd>How much a result rests on the particular tests we wrote. We redraw each failure mode's tests at random 2,000 times and rescore; 95% of each score, and of the ranks under #, land in the ranges shown. A wide rank range means that language is tied with its neighbours: the bench cannot tell them apart.</dd>
     </dl>
     <div class="scroll"><table id="ranking"></table></div>
   </section>
@@ -585,9 +585,11 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
     t.append(body);
   }
   // The range under a score: where 95% of the scores fall when the failure modes are resampled.
-  const scoreCell = (L) => el("span", {}, bar(L.score, ""), L.interval
-    ? el("span", { class: "ci", title: "95% of resampled scores fall in this range", text: L.interval[0].toFixed(1) + " to " + L.interval[1].toFixed(1) })
-    : null);
+  const rangeOf = (L, key) => L.ranges && L.ranges[key]
+    ? el("span", { class: "ci", title: "95% of resampled scores fall in this range", text: L.ranges[key][0].toFixed(1) + " to " + L.ranges[key][1].toFixed(1) })
+    : null;
+  const scoreCell = (L) => el("span", {}, bar(L.score, ""), rangeOf(L, "score"));
+  const withRange = (key) => (L) => el("span", {}, pct(L[key]), rangeOf(L, key));
   // Coverage names how many tests a missing feature rules out, linked to the list of them.
   const coverageCell = (L) => el("span", {}, pct(L.coverage), ...(L.missing
     ? [" ", el("a", { class: "gaps", href: "#missing/" + L.id, title: "What " + L.name + " is missing", text: "(" + L.missing + " N/A)" })]
@@ -600,9 +602,9 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
     renderTable("ranking", [
       ["score", "Score (with tools)", "Mean over the tests the language can attempt, with its own linters, warnings and sanitizers; every test counts once. The range below it is where 95% of resampled scores fall", scoreCell],
       ["coverage", "Coverage", "Share of all tests the language can attempt, and how many of the 13 categories it can attempt at least one test in", coverageCell],
-      ["by_category", "By category", "Every category counts the same, however many tests it holds", (L) => pct(L.by_category)],
-      ["by_severity", "By severity", "Each test weighted by its severity: critical 3, high 2, moderate 1", (L) => pct(L.by_severity)],
-      ["without_tools", "Without tools", "The compiler and runtime alone, without linters, warnings or sanitizers", (L) => pct(L.without_tools)]]);
+      ["by_category", "By category", "Every category counts the same, however many tests it holds", withRange("by_category")],
+      ["by_severity", "By severity", "Each test weighted by its severity: critical 3, high 2, moderate 1", withRange("by_severity")],
+      ["without_tools", "Without tools", "The compiler and runtime alone, without linters, warnings or sanitizers", withRange("without_tools")]]);
     renderTable("layers", [
       ["score", "Score (with tools)", "Mean over the tests the language can attempt", (L) => pct(L.score)],
       ["language", "Language constructs", "Tests whose bug is made with an operator, a cast, a type, a declaration or control flow", (L) => pctOr(L.language)],

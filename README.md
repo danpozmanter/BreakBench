@@ -20,7 +20,7 @@ its own project ships, stopped the bug. Every test counts the same. It ranks the
 | By severity | Bugs that let an attacker in or corrupt memory count 3 times, bugs that lose data or stall a service twice, local logic slips once. |
 | Without tools | The compiler and runtime alone. |
 
-The ranges under each score and rank show how much a result rests on the particular tests written:
+The ranges under every score and each rank show how much a result rests on the particular tests written:
 each failure mode's tests are redrawn at random 2,000 times and the bench is rescored, and 95% of the
 results land in the ranges. Gaps of about 8 points are settled; languages a point or two apart are tied,
 and telling them apart would take thousands of tests. How much a result rests on the mix of failure
