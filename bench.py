@@ -20,7 +20,6 @@ import concurrent.futures
 import datetime
 import json
 import os
-import random
 import re
 import subprocess
 import sys
@@ -119,57 +118,6 @@ def mean(pairs):
     return round(100 * sum(v * w for v, w in kept) / total, 1) if total else None
 
 
-def resampled_ranges(rows, spec, severity, draws=2000):
-    """Each language's 95% range for every score, and its rank range, when every failure mode keeps
-    its weight but its tests are redrawn with replacement: how much the result rests on the particular
-    tests written. How much it rests on the mix of modes is the weighting question By category and By
-    severity answer."""
-    modes = spec.get("modes", [])
-    tests = [[p["id"] for p in spec["problems"] if p["mode"] == m] for m in modes]
-    category = {p["id"]: p["category"] for p in spec["problems"]}
-    # A fixed seed keeps the ranges identical across aggregations of the same results.
-    rng = random.Random(0)
-    picks = [[rng.choice(ids) for ids in tests for _ in ids] for _ in range(draws)]
-
-    def weighted(pairs):
-        pairs = [(v, w) for v, w in pairs if v is not None]
-        total = sum(w for _, w in pairs)
-        return 100 * sum(v * w for v, w in pairs) / total if total else 0.0
-
-    def by_category(res, pick):
-        sizes = {}
-        for pid in pick:
-            if res[pid]["score"] is not None:
-                sizes[category[pid]] = sizes.get(category[pid], 0) + 1
-        return weighted((res[pid]["score"], 1 / sizes[category[pid]]) for pid in pick
-                        if res[pid]["score"] is not None)
-
-    measures = {
-        "score": lambda res, pick: weighted((res[pid]["score"], 1) for pid in pick),
-        "by_category": by_category,
-        "by_severity": lambda res, pick: weighted((res[pid]["score"], severity[pid]) for pid in pick),
-        "without_tools": lambda res, pick: weighted((res[pid]["base"], 1) for pid in pick),
-    }
-
-    def middle(values):
-        values = sorted(values)
-        return values[int(0.025 * len(values))], values[int(0.975 * len(values)) - 1]
-
-    scores = {}
-    for row in rows:
-        res = row["results"]
-        row["ranges"] = {}
-        for key, measure in measures.items():
-            values = [measure(res, pick) for pick in picks]
-            low, high = middle(values)
-            row["ranges"][key] = [round(low, 1), round(high, 1)]
-            if key == "score":
-                scores[row["id"]] = values
-    for row in rows:
-        ranks = [1 + sum(scores[other["id"]][d] > scores[row["id"]][d] for other in rows) for d in range(draws)]
-        row["rank_range"] = list(middle(ranks))
-
-
 def debug_only(rec):
     """A run-time stop the debug build made and the release build does not."""
     return rec["outcome"] == "TRAPPED" and rec.get("release", "TRAPPED") not in ("TRAPPED", "CORRECT")
@@ -265,7 +213,6 @@ def aggregate(run):
         row["language"] = mean((r["score"], 1) for pid, r in res.items() if layer[pid] == "language")
         row["library"] = mean((r["score"], 1) for pid, r in res.items() if layer[pid] == "library")
         row["with_safer"] = mean((r["safer_score"], 1) for r in res.values())
-    resampled_ranges(rows, spec, severity)
     rows.sort(key=lambda r: (-r["score"], -r["caught"] / max(r["scored"], 1), r["name"]))
     for rank, row in enumerate(rows, 1):
         row["rank"] = rank
@@ -302,7 +249,7 @@ def aggregate(run):
     for row in rows:
         parts = "  ".join(f"{name.lower()} {points(row['categories'][c][0])}/{row['categories'][c][1]}"
                           for c, name in CATEGORIES.items())
-        print(f"{row['rank']:>2}. {row['name']:<13} score {row['score']:5.1f}% ({row['ranges']['score'][0]}-{row['ranges']['score'][1]}, rank {row['rank_range'][0]}-{row['rank_range'][1]})  category {row['by_category']:5.1f}%  "
+        print(f"{row['rank']:>2}. {row['name']:<13} score {row['score']:5.1f}%  category {row['by_category']:5.1f}%  "
               f"severity {row['by_severity']:5.1f}%  without tools {row['without_tools']:5.1f}%  coverage {row['coverage']:5.1f}%  "
               f"language {row['language']:5.1f}%  library {row['library']}%  safer {row['with_safer']}%  {parts}")
     if unsolved:
@@ -379,7 +326,7 @@ def site_payload(out):
             }
         langs.append({k: row[k] for k in ("id", "name", "homepage", "repository", "dir", "ext", "version",
                                            "rank", "score", "by_category", "by_severity", "coverage", "language",
-                                           "library", "with_safer", "without_tools", "ranges", "rank_range", "categories", "modes", "caught",
+                                           "library", "with_safer", "without_tools", "categories", "modes", "caught",
                                            "categories_attempted",
                                            "safe", "scored", "missing")}
                      | {"results": results})
