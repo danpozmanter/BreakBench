@@ -523,7 +523,7 @@
    "stderr": ""
   },
   "trojan_source": {
-   "outcome": "UNTIED",
+   "outcome": "REJECTED",
    "message": "1: import std::io;\n    ^\n/tmp/breakbench/trojan_source/main/main.c3:1:1: error: Invalid encoding - Unbalanced bidirectional markers.",
    "control": "builds"
   },

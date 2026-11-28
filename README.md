@@ -6,7 +6,7 @@ BreakBench measures 30 programming languages and how they handle correctness and
 [LangArena](https://github.com/kostya/LangArena), which measures speed and efficiency on correct
 programs. BreakBench covers LangArena's 27 languages plus OCaml, Haskell and Clojure.
 
-This is a general signal, and not meant to be an absolute ranking of these languages. The range under each score shows which gaps are settled.
+This is a general signal, and not meant to be an absolute ranking of these languages. The ranges under each score and rank show which gaps are settled.
 
 "How much does a language help the programmer avoid production bugs?" is the primary driver.
 
@@ -20,9 +20,11 @@ its own project ships, stopped the bug. Every test counts the same. It ranks the
 | By severity | Bugs that let an attacker in or corrupt memory count 3 times, bugs that lose data or stall a service twice, local logic slips once. |
 | Without tools | The compiler and runtime alone. |
 
-The range under each score shows how far it could move with a different mix of bugs: the bench is
-rebuilt 2,000 times from its failure modes picked at random, and 95% of the rescored results land in
-the range. Where two languages' ranges overlap, the order between them is not settled.
+The ranges under each score and rank show how much a result rests on the particular tests written:
+each failure mode's tests are redrawn at random 2,000 times and the bench is rescored, and 95% of the
+results land in the ranges. Gaps of about 8 points are settled; languages a point or two apart are tied,
+and telling them apart would take thousands of tests. How much a result rests on the mix of failure
+modes is a weighting question, which By category and By severity show.
 
 The Details tab splits the score into tests of language constructs and tests of standard-library
 calls, shows the score when a program uses the standard library's safer call for the job, and

@@ -80,6 +80,7 @@ th.breakdown { text-align: right; white-space: normal; max-width: 7.5em; vertica
 .num { display: inline-block; min-width: 3.2em; text-align: right; font-weight: 600; }
 tr.hl td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
 .ci { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.rank .ci { white-space: nowrap; }
 .catcount { display: block; color: var(--muted); font-size: 12px; }
 .colkey { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; max-width: 72ch; margin: 0 0 16px; }
 .colkey dt { font-weight: 600; color: var(--fg); }
@@ -227,7 +228,7 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
       <dt>By category</dt><dd>The tests sort into 13 categories (Numbers, Null safety, Concurrency, ...), and some hold far more tests than others. Here each category counts the same: 2 cleanup tests weigh as much as 20 number tests.</dd>
       <dt>By severity</dt><dd>Bugs that let an attacker in or corrupt memory count 3 times, bugs that lose data or stall a service twice, local logic slips once.</dd>
       <dt>Without tools</dt><dd>The compiler and runtime alone.</dd>
-      <dt>The range under a score</dt><dd>How far the score could move with a different mix of bugs. We rebuild the bench 2,000 times from its failure modes picked at random and rescore it; 95% of the scores land in this range. Where two languages' ranges overlap, the order between them is not settled.</dd>
+      <dt>The ranges</dt><dd>How much a result rests on the particular tests we wrote. We redraw each failure mode's tests at random 2,000 times and rescore; 95% of the scores, and of the ranks under #, land in the ranges shown. A wide rank range means that language is tied with its neighbours: the bench cannot tell them apart.</dd>
     </dl>
     <div class="scroll"><table id="ranking"></table></div>
   </section>
@@ -576,7 +577,9 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
     const key = sortKeys[id];
     [...visibleLanguages()].sort((a, b) => ratio(b, key) - ratio(a, key) || rankOf(a) - rankOf(b)).forEach((L) => {
       body.append(el("tr", { "data-lang": L.id },
-        el("td", { class: "rank", text: String(L.rank) }), langCell(L),
+        el("td", { class: "rank" }, String(L.rank), id === "ranking" && L.rank_range
+          ? el("span", { class: "ci", title: "Rank in 95% of resampled benches", text: L.rank_range[0] === L.rank_range[1] ? "always" : L.rank_range[0] + "-" + L.rank_range[1] })
+          : null), langCell(L),
         ...cols.map(([k, , , cell], i) => el("td", { class: i ? "breakdown" : "" }, cell(L)))));
     });
     t.append(body);

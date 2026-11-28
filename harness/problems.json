@@ -1191,7 +1191,8 @@
       "refs": [
         "CVE-2021-42574"
       ],
-      "layer": "language"
+      "layer": "language",
+      "tie_text": "(?i)bidi|bidirectional"
     },
     {
       "id": "unsafe_deserialization",

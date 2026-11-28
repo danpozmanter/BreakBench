@@ -332,7 +332,12 @@ def declarations_of_marked_types(source):
             if (match := DECLARATION_RE.search(text)) and match.group(1) in named}
 
 
-def tied_to_bug(output, file_name, source):
+def tied_to_bug(output, file_name, source, problem):
+    # A mistake in the source text itself (an encoding) can be reported for the file as a whole; the
+    # test then names the error text that ties the refusal to it.
+    tie_text = problem.get("tie_text")
+    if tie_text and re.search(tie_text, output):
+        return True
     return bool(error_lines(output, file_name) & (bug_region(source) | declarations_of_marked_types(source)))
 
 
@@ -492,7 +497,7 @@ def judge(lang, problem, pid, source, tag=""):
             record["outcome"] = "ICE"
         elif not control_ok:
             record["outcome"] = "ERROR"
-        elif tied_to_bug(compile_out, built["file"], source):
+        elif tied_to_bug(compile_out, built["file"], source, problem):
             record["outcome"] = "REJECTED"
         else:
             record["outcome"] = "UNTIED"

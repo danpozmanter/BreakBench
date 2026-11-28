@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28 06:13 UTC",
+ "generated": "2026-11-28 06:41 UTC",
  "date": "2026-11-27",
  "kinds": {
   "static": {
@@ -1345,6 +1345,7 @@
     "CVE-2021-42574"
    ],
    "layer": "language",
+   "tie_text": "(?i)bidi|bidirectional",
    "severity": 3
   },
   {
@@ -3922,8 +3923,12 @@
    "library": 89.1,
    "with_safer": 91.9,
    "interval": [
-    84.1,
-    96.1
+    88.1,
+    93.8
+   ],
+   "rank_range": [
+    1,
+    1
    ],
    "rank": 1
   },
@@ -5417,8 +5422,12 @@
    "library": 79.6,
    "with_safer": 86.2,
    "interval": [
-    76.4,
-    91.2
+    80.0,
+    89.6
+   ],
+   "rank_range": [
+    2,
+    2
    ],
    "rank": 2
   },
@@ -6921,8 +6930,12 @@
    "library": 67.2,
    "with_safer": 76.5,
    "interval": [
-    63.4,
-    84.7
+    70.4,
+    81.5
+   ],
+   "rank_range": [
+    3,
+    5
    ],
    "rank": 3
   },
@@ -8573,8 +8586,12 @@
    "library": 68.3,
    "with_safer": 75.8,
    "interval": [
-    62.8,
-    81.0
+    67.2,
+    78.9
+   ],
+   "rank_range": [
+    3,
+    7
    ],
    "rank": 4
   },
@@ -10060,8 +10077,12 @@
    "library": 63.3,
    "with_safer": 71.0,
    "interval": [
-    57.4,
-    78.6
+    63.5,
+    75.2
+   ],
+   "rank_range": [
+    4,
+    12
    ],
    "rank": 5
   },
@@ -11533,8 +11554,12 @@
    "library": 60.7,
    "with_safer": 68.3,
    "interval": [
-    57.0,
-    78.7
+    61.5,
+    74.6
+   ],
+   "rank_range": [
+    4,
+    15
    ],
    "rank": 6
   },
@@ -13228,8 +13253,12 @@
    "library": 50.0,
    "with_safer": 71.1,
    "interval": [
-    55.7,
-    77.5
+    61.3,
+    73.6
+   ],
+   "rank_range": [
+    4,
+    15
    ],
    "rank": 7
   },
@@ -14833,8 +14862,12 @@
    "library": 60.7,
    "with_safer": 69.4,
    "interval": [
-    52.2,
-    78.6
+    61.3,
+    72.8
+   ],
+   "rank_range": [
+    5,
+    15
    ],
    "rank": 8
   },
@@ -16342,8 +16375,12 @@
    "library": 57.4,
    "with_safer": 68.4,
    "interval": [
-    55.0,
-    76.1
+    60.2,
+    72.9
+   ],
+   "rank_range": [
+    5,
+    17
    ],
    "rank": 9
   },
@@ -17824,8 +17861,12 @@
    "library": 58.3,
    "with_safer": 66.2,
    "interval": [
-    54.1,
-    76.4
+    59.0,
+    73.1
+   ],
+   "rank_range": [
+    4,
+    18
    ],
    "rank": 10
   },
@@ -19504,8 +19545,12 @@
    "library": 66.1,
    "with_safer": 65.5,
    "interval": [
-    55.4,
-    75.2
+    59.4,
+    71.7
+   ],
+   "rank_range": [
+    5,
+    18
    ],
    "rank": 11
   },
@@ -21073,8 +21118,12 @@
    "library": 60.9,
    "with_safer": 66.5,
    "interval": [
-    49.4,
-    76.1
+    58.8,
+    70.4
+   ],
+   "rank_range": [
+    6,
+    19
    ],
    "rank": 12
   },
@@ -22848,8 +22897,12 @@
    "library": 56.2,
    "with_safer": 63.7,
    "interval": [
-    53.3,
-    71.2
+    56.5,
+    69.6
+   ],
+   "rank_range": [
+    7,
+    21
    ],
    "rank": 13
   },
@@ -24398,8 +24451,12 @@
    "library": 46.9,
    "with_safer": 63.5,
    "interval": [
-    49.6,
-    73.3
+    56.5,
+    68.8
+   ],
+   "rank_range": [
+    8,
+    22
    ],
    "rank": 14
   },
@@ -25996,8 +26053,12 @@
    "library": 50.0,
    "with_safer": 63.2,
    "interval": [
-    48.2,
-    74.8
+    56.6,
+    68.1
+   ],
+   "rank_range": [
+    8,
+    22
    ],
    "rank": 15
   },
@@ -27502,8 +27563,12 @@
    "library": 46.9,
    "with_safer": 62.7,
    "interval": [
-    48.0,
-    73.4
+    55.4,
+    68.8
+   ],
+   "rank_range": [
+    8,
+    22
    ],
    "rank": 16
   },
@@ -29151,8 +29216,12 @@
    "library": 57.8,
    "with_safer": 62.8,
    "interval": [
-    50.5,
-    70.3
+    55.2,
+    67.1
+   ],
+   "rank_range": [
+    9,
+    23
    ],
    "rank": 17
   },
@@ -30840,8 +30909,12 @@
    "library": 60.9,
    "with_safer": 61.0,
    "interval": [
-    48.6,
-    70.2
+    53.8,
+    66.8
+   ],
+   "rank_range": [
+    10,
+    25
    ],
    "rank": 18
   },
@@ -32297,7 +32370,11 @@
    "with_safer": 59.1,
    "interval": [
     51.6,
-    67.6
+    66.1
+   ],
+   "rank_range": [
+    11,
+    26
    ],
    "rank": 19
   },
@@ -33925,8 +34002,12 @@
    "library": 47.1,
    "with_safer": 59.7,
    "interval": [
-    47.8,
-    67.7
+    52.0,
+    65.8
+   ],
+   "rank_range": [
+    11,
+    26
    ],
    "rank": 20
   },
@@ -35527,8 +35608,12 @@
    "library": 37.5,
    "with_safer": 60.9,
    "interval": [
-    45.2,
-    69.2
+    52.0,
+    64.2
+   ],
+   "rank_range": [
+    14,
+    26
    ],
    "rank": 21
   },
@@ -37154,8 +37239,12 @@
    "library": 47.2,
    "with_safer": 57.1,
    "interval": [
-    46.0,
-    64.4
+    48.8,
+    63.6
+   ],
+   "rank_range": [
+    14,
+    28
    ],
    "rank": 22
   },
@@ -38668,8 +38757,12 @@
    "library": 50.0,
    "with_safer": 58.5,
    "interval": [
-    45.6,
-    65.9
+    49.6,
+    63.3
+   ],
+   "rank_range": [
+    15,
+    27
    ],
    "rank": 23
   },
@@ -38719,7 +38812,7 @@
      2
     ],
     "security": [
-     5.0,
+     6.0,
      8
     ],
     "null": [
@@ -38822,14 +38915,14 @@
      8
     ],
     "Deceptive source text": [
-     1,
+     2,
      2,
      2
     ]
    },
-   "caught": 31,
+   "caught": 32,
    "categories_attempted": 13,
-   "safe": 78,
+   "safe": 79,
    "scored": 125,
    "missing": 5,
    "results": {
@@ -39576,12 +39669,12 @@
      "safer_score": 0
     },
     "trojan_source": {
-     "outcome": "UNTIED",
+     "outcome": "REJECTED",
      "message": "1: import std::io;\n    ^\n/tmp/breakbench/trojan_source/main/main.c3:1:1: error: Invalid encoding - Unbalanced bidirectional markers.",
      "control": "builds",
-     "score": 0,
-     "base": 0,
-     "safer_score": 0
+     "score": 1,
+     "base": 1,
+     "safer_score": 1
     },
     "unsafe_deserialization": {
      "outcome": "SAFE_BY_DESIGN",
@@ -40263,17 +40356,21 @@
      "safer_score": 1
     }
    },
-   "score": 55.2,
-   "without_tools": 55.2,
-   "by_category": 55.7,
-   "by_severity": 53.0,
+   "score": 56.0,
+   "without_tools": 56.0,
+   "by_category": 56.6,
+   "by_severity": 54.4,
    "coverage": 96.2,
-   "language": 51.6,
+   "language": 52.6,
    "library": 66.7,
-   "with_safer": 55.2,
+   "with_safer": 56.0,
    "interval": [
-    44.9,
-    63.3
+    48.8,
+    62.9
+   ],
+   "rank_range": [
+    15,
+    27
    ],
    "rank": 24
   },
@@ -41865,8 +41962,12 @@
    "library": 50.0,
    "with_safer": 56.0,
    "interval": [
-    42.9,
-    63.8
+    47.6,
+    60.5
+   ],
+   "rank_range": [
+    19,
+    29
    ],
    "rank": 25
   },
@@ -43422,8 +43523,12 @@
    "library": 46.1,
    "with_safer": 54.2,
    "interval": [
-    39.8,
-    65.1
+    46.3,
+    59.8
+   ],
+   "rank_range": [
+    21,
+    29
    ],
    "rank": 26
   },
@@ -44934,8 +45039,12 @@
    "library": 32.8,
    "with_safer": 52.8,
    "interval": [
-    39.8,
-    61.3
+    43.4,
+    58.7
+   ],
+   "rank_range": [
+    22,
+    29
    ],
    "rank": 27
   },
@@ -46618,8 +46727,12 @@
    "library": 54.0,
    "with_safer": 50.0,
    "interval": [
-    38.1,
-    61.9
+    42.0,
+    56.4
+   ],
+   "rank_range": [
+    23,
+    29
    ],
    "rank": 28
   },
@@ -48303,8 +48416,12 @@
    "library": 48.2,
    "with_safer": 49.6,
    "interval": [
-    40.9,
-    57.8
+    42.9,
+    55.2
+   ],
+   "rank_range": [
+    24,
+    29
    ],
    "rank": 29
   },
@@ -49838,8 +49955,12 @@
    "library": 45.2,
    "with_safer": 40.4,
    "interval": [
-    30.6,
-    53.7
+    33.2,
+    47.6
+   ],
+   "rank_range": [
+    29,
+    30
    ],
    "rank": 30
   }
