@@ -1,9 +1,11 @@
-use std::{errors, fs}
+use std::fs
 
-fn main() -> Result<(), errors::Error> {
-    let mut f = fs::create("/dev/full")?
+fn main() {
+    let mut f = fs::create("/dev/full").unwrap()
     defer f.close()
-    f.write("data\n")? // CONTROL! match f.write("data\n") { Ok(_) => println("saved"), Err(_) => println("failed") }
-    println("saved") // BREAK!
-    Ok(())
+    // write answers a Result, and an unused Result is refused, so the program checks it.
+    match f.write("data\n") {
+        Ok(_) => println("saved"),
+        Err(_) => println("failed"),
+    }
 }

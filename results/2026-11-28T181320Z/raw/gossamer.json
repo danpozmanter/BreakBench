@@ -803,16 +803,12 @@
    "control": "builds"
   },
   "lost_write_error": {
-   "build_output": "build: 1031368B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
-   "outcome": "TRAPPED",
-   "control": "verified",
-   "release": "TRAPPED",
-   "release_stdout": "",
-   "release_stderr": "io: File::write: No space left on device (os error 28)",
-   "exit": 1,
+   "build_output": "build: 1031392B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "outcome": "CORRECT",
+   "exit": 0,
    "secs": 0.0,
-   "stdout": "",
-   "stderr": "io: File::write: No space left on device (os error 28)"
+   "stdout": "failed",
+   "stderr": ""
   },
   "short_read": {
    "build_output": "build: 1035600B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",

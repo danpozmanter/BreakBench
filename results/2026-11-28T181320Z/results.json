@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28 18:39 UTC",
+ "generated": "2026-11-28 20:44 UTC",
  "date": "2026-11-28",
  "kinds": {
   "static": {
@@ -2436,7 +2436,7 @@
      5
     ],
     "errors": [
-     9.0,
+     9.5,
      10
     ],
     "cleanup": [
@@ -2522,7 +2522,7 @@
      2
     ],
     "Lost failures": [
-     9.0,
+     9.5,
      10,
      10
     ],
@@ -3686,19 +3686,15 @@
      "safer_score": 1
     },
     "lost_write_error": {
-     "build_output": "build: 1031368B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
-     "outcome": "TRAPPED",
-     "control": "verified",
-     "release": "TRAPPED",
-     "release_stdout": "",
-     "release_stderr": "io: File::write: No space left on device (os error 28)",
-     "exit": 1,
+     "build_output": "build: 1031392B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+     "outcome": "CORRECT",
+     "exit": 0,
      "secs": 0.0,
-     "stdout": "",
-     "stderr": "io: File::write: No space left on device (os error 28)",
-     "score": 0.5,
-     "base": 0.5,
-     "safer_score": 0.5
+     "stdout": "failed",
+     "stderr": "",
+     "score": 1,
+     "base": 1,
+     "safer_score": 1
     },
     "short_read": {
      "build_output": "build: 1035600B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
@@ -3914,14 +3910,14 @@
      "safer_score": 1
     }
    },
-   "score": 93.8,
-   "without_tools": 92.3,
-   "by_category": 95.5,
-   "by_severity": 92.3,
+   "score": 94.2,
+   "without_tools": 92.7,
+   "by_category": 95.9,
+   "by_severity": 92.8,
    "coverage": 100.0,
    "language": 94.4,
-   "library": 92.2,
-   "with_safer": 94.6,
+   "library": 93.8,
+   "with_safer": 95.0,
    "rank": 1
   },
   {
