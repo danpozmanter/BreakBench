@@ -50,6 +50,10 @@ p { margin: 0; max-width: 68ch; }
 .muted { color: var(--muted); }
 .mono, code, pre { font-family: var(--font-mono); font-size: 12.5px; }
 header { display: grid; gap: 12px; padding: 14px 0 16px; border-top: 1px solid var(--rule); border-bottom: 3px double var(--rule); }
+.masthead { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.gh { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding-top: 6px; color: var(--muted); font-size: 13px; font-weight: 500; text-decoration: none; }
+.gh:hover, .gh:focus-visible { color: var(--fg); }
+.gh svg { width: 18px; height: 18px; fill: currentColor; }
 header > p { font-family: var(--font-display); font-size: 19px; line-height: 1.45; max-width: 62ch; }
 .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; padding-top: 10px; border-top: 1px solid var(--line); }
 .meta b { color: var(--fg); font-variant-numeric: tabular-nums; }
@@ -231,7 +235,13 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
 
 <div class="wrap">
   <header>
-    <h1>BreakBench</h1>
+    <div class="masthead">
+      <h1>BreakBench</h1>
+      <a class="gh" href="https://github.com/danpozmanter/BreakBench" aria-label="BreakBench on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </div>
     <p>How languages handle bugs. Each test is a program with one bug, run in each language.</p>
     <div class="meta" id="meta"></div>
   </header>
@@ -424,7 +434,7 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
       <tr><td>F#</td><td><code>lock</code></td><td>The lock opens. The counters stay half-changed.</td><td>SILENT</td><td><code>Interlocked.CompareExchange</code> over an immutable value.</td></tr>
       <tr><td>Go</td><td><code>sync.Mutex</code></td><td>The unrecovered panic ends the whole program.</td><td>TRAPPED</td><td><code>atomic.Pointer[T]</code> over an immutable value.</td></tr>
       <tr><td>Goose</td><td>None</td><td>N/A: no mutex in the language or standard library.</td><td>N/A</td><td>Not applicable.</td></tr>
-      <tr><td>Gossamer</td><td><code>Mutex</code> around cells</td><td>The <code>Mutex</code> is poisoned. The next <code>lock()</code> panics.</td><td>TRAPPED</td><td><code>sync::Shared</code> (0.86.1) holds any type. Its <code>update</code> works on a copy and stores it only on success, so a panic leaves the old value and poisons nothing. The test keeps the <code>Mutex</code>.</td></tr>
+      <tr><td>Gossamer</td><td><code>Mutex</code> around cells</td><td>The <code>Mutex</code> is poisoned. The next <code>lock()</code> panics.</td><td>TRAPPED</td><td><code>sync::MutexCell</code> (0.86.2+) holds any type. Its <code>update</code> works on a copy and stores it only on success, so a panic leaves the old value and poisons nothing. The test keeps the <code>Mutex</code> using <code>MutexCell</code> would yield correct.</td></tr>
       <tr><td>Haskell</td><td>None: an <code>MVar</code></td><td><code>modifyMVar_</code> puts the old value back when the update throws.</td><td>CORRECT</td><td>The <code>MVar</code> in the test.</td></tr>
       <tr><td>Java</td><td><code>ReentrantLock</code></td><td>The lock opens. The counters stay half-changed.</td><td>SILENT</td><td><code>AtomicReference</code> over an immutable value.</td></tr>
       <tr><td>JavaScript</td><td>None</td><td>N/A: no mutex in the language or standard library.</td><td>N/A</td><td>Not applicable.</td></tr>
