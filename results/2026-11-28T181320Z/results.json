@@ -1,6 +1,7 @@
 {
- "generated": "2026-12-05 18:11 UTC",
- "date": "2026-11-28",
+ "generated": "2026-12-05 22:25 UTC",
+ "date": "2026-12-05",
+ "started": "2026-11-28",
  "kinds": {
   "static": {
    "REJECTED": 1,
@@ -2406,6 +2407,7 @@
    "dir": "gossamer",
    "ext": "gos",
    "version": "gos 0.89.0",
+   "ran": "2026-12-05",
    "categories": {
     "numbers": [
      19.0,
@@ -3930,6 +3932,7 @@
    "dir": "rust",
    "ext": "rs",
    "version": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      13.5,
@@ -5421,6 +5424,7 @@
    "dir": "swift",
    "ext": "swift",
    "version": "Swift version 6.4.2 (swift-6.4.2-RELEASE)",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      14.5,
@@ -6921,6 +6925,7 @@
    "dir": "haskell",
    "ext": "hs",
    "version": "The Glorious Glasgow Haskell Compilation System, version 9.14.1",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      11.0,
@@ -8569,6 +8574,7 @@
    "dir": "zig",
    "ext": "zig",
    "version": "0.17.1",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      15.0,
@@ -10052,6 +10058,7 @@
    "dir": "goose",
    "ext": "goose",
    "version": "goose 9412b80f",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      10.0,
@@ -11521,6 +11528,7 @@
    "dir": "fsharp",
    "ext": "fs",
    "version": "11.0.100",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      13.0,
@@ -13212,6 +13220,7 @@
    "dir": "scala",
    "ext": "scala",
    "version": "Scala compiler version 3.10.1 -- Copyright 2002-2026, LAMP/EPFL",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      7.5,
@@ -14813,6 +14822,7 @@
    "dir": "ocaml",
    "ext": "ml",
    "version": "The OCaml toplevel, version 5.5.2",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      9.0,
@@ -16318,6 +16328,7 @@
    "dir": "mojo",
    "ext": "mojo",
    "version": "Mojo 1.2.0 (2016d0cd)",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      7.5,
@@ -17796,6 +17807,7 @@
    "dir": "dart",
    "ext": "dart",
    "version": "Dart SDK version: 3.14.1 (stable) (Tue Nov 17 00:01:24 2026 -0800) on \"linux_x64\"",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      10.5,
@@ -19472,6 +19484,7 @@
    "dir": "kotlin",
    "ext": "kt",
    "version": "info: kotlinc-jvm 2.4.21 (JRE 27.0.1.1+4)",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      10.0,
@@ -21037,6 +21050,7 @@
    "dir": "csharp",
    "ext": "cs",
    "version": "11.0.100",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      11.75,
@@ -22808,6 +22822,7 @@
    "dir": "nim",
    "ext": "nim",
    "version": "Nim Compiler Version 2.4.2 [Linux: amd64]",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      12.0,
@@ -24354,6 +24369,7 @@
    "dir": "python",
    "ext": "py",
    "version": "Python 3.15.2",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      15.0,
@@ -25948,6 +25964,7 @@
    "dir": "v",
    "ext": "v",
    "version": "V 0.5.2 7647ce1",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      7.5,
@@ -27450,6 +27467,7 @@
    "dir": "clojure",
    "ext": "clj",
    "version": "Clojure 1.12.7",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      10.0,
@@ -29095,6 +29113,7 @@
    "dir": "ruby",
    "ext": "rb",
    "version": "ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      14.5,
@@ -30780,6 +30799,7 @@
    "dir": "typescript",
    "ext": "ts",
    "version": "tsc Version 7.0.2 / node v26.13.1",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      9,
@@ -32232,6 +32252,7 @@
    "dir": "cpp",
    "ext": "cpp",
    "version": "clang version 23.1.6 (https://github.com/llvm/llvm-project 5b10d2d74929eae78912771222c9855af97496f4)",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      10.75,
@@ -33857,6 +33878,7 @@
    "dir": "crystal",
    "ext": "cr",
    "version": "Crystal 1.22.3 [3462c0774] (2026-11-13)",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      14.0,
@@ -35455,6 +35477,7 @@
    "dir": "c",
    "ext": "c",
    "version": "clang version 23.1.6 (https://github.com/llvm/llvm-project 5b10d2d74929eae78912771222c9855af97496f4)",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      10.75,
@@ -37078,6 +37101,7 @@
    "dir": "golang",
    "ext": "go",
    "version": "go version go1.27.4 linux/amd64",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      10.5,
@@ -38588,6 +38612,7 @@
    "dir": "c3",
    "ext": "c3",
    "version": "C3 Compiler Version:       0.8.6",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      9.5,
@@ -40188,6 +40213,7 @@
    "dir": "java",
    "ext": "java",
    "version": "openjdk version \"27.0.1.1\" 2026-11-17",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      6.5,
@@ -41777,6 +41803,7 @@
    "dir": "d",
    "ext": "d",
    "version": "LDC - the LLVM D compiler (1.43.0):",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      5.0,
@@ -43330,6 +43357,7 @@
    "dir": "odin",
    "ext": "odin",
    "version": "odin version dev-2026-11-nightly:9a69916",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      9.5,
@@ -44838,6 +44866,7 @@
    "dir": "php",
    "ext": "php",
    "version": "PHP 8.5.4 (cli) (built: Nov 19 2026 00:22:49) (NTS)",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      8.5,
@@ -46518,6 +46547,7 @@
    "dir": "julia",
    "ext": "jl",
    "version": "julia version 1.13.4",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      10.0,
@@ -48199,6 +48229,7 @@
    "dir": "javascript",
    "ext": "js",
    "version": "node v26.13.1",
+   "ran": "2026-11-28",
    "categories": {
     "numbers": [
      8,

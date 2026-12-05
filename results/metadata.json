@@ -1,0 +1,127 @@
+{
+ "run": "2026-11-28T181320Z",
+ "started": "2026-11-28T18:13:20Z",
+ "updated": "2026-12-05T17:14:48Z",
+ "languages": {
+  "c": {
+   "ran": "2026-11-28T18:16:36Z",
+   "tests": "all"
+  },
+  "c3": {
+   "ran": "2026-11-28T18:25:21Z",
+   "tests": "all"
+  },
+  "clojure": {
+   "ran": "2026-11-28T18:39:36Z",
+   "tests": "all"
+  },
+  "cpp": {
+   "ran": "2026-11-28T18:21:15Z",
+   "tests": "all"
+  },
+  "crystal": {
+   "ran": "2026-11-28T18:25:39Z",
+   "tests": "all"
+  },
+  "csharp": {
+   "ran": "2026-11-28T18:39:42Z",
+   "tests": "all"
+  },
+  "d": {
+   "ran": "2026-11-28T18:19:58Z",
+   "tests": "all"
+  },
+  "dart": {
+   "ran": "2026-11-28T18:27:33Z",
+   "tests": "all"
+  },
+  "fsharp": {
+   "ran": "2026-11-28T18:34:43Z",
+   "tests": "all"
+  },
+  "golang": {
+   "ran": "2026-11-28T18:14:45Z",
+   "tests": "all"
+  },
+  "goose": {
+   "ran": "2026-11-28T18:21:56Z",
+   "tests": "all"
+  },
+  "gossamer": {
+   "ran": "2026-12-05T17:14:48Z",
+   "tests": "all"
+  },
+  "haskell": {
+   "ran": "2026-11-28T18:34:54Z",
+   "tests": "all"
+  },
+  "java": {
+   "ran": "2026-11-28T18:25:41Z",
+   "tests": "all"
+  },
+  "javascript": {
+   "ran": "2026-11-28T18:28:13Z",
+   "tests": "all"
+  },
+  "julia": {
+   "ran": "2026-11-28T18:34:22Z",
+   "tests": "all"
+  },
+  "kotlin": {
+   "ran": "2026-11-28T18:39:21Z",
+   "tests": "all"
+  },
+  "mojo": {
+   "ran": "2026-11-28T18:27:47Z",
+   "tests": "all"
+  },
+  "nim": {
+   "ran": "2026-11-28T18:21:10Z",
+   "tests": "all"
+  },
+  "ocaml": {
+   "ran": "2026-11-28T18:33:17Z",
+   "tests": "all"
+  },
+  "odin": {
+   "ran": "2026-11-28T18:25:51Z",
+   "tests": "all"
+  },
+  "php": {
+   "ran": "2026-11-28T18:29:50Z",
+   "tests": "all"
+  },
+  "python": {
+   "ran": "2026-11-28T18:31:03Z",
+   "tests": "all"
+  },
+  "ruby": {
+   "ran": "2026-11-28T18:29:44Z",
+   "tests": "all"
+  },
+  "rust": {
+   "ran": "2026-11-28T18:14:19Z",
+   "tests": "all"
+  },
+  "scala": {
+   "ran": "2026-11-28T18:36:36Z",
+   "tests": "all"
+  },
+  "swift": {
+   "ran": "2026-11-28T18:17:33Z",
+   "tests": "all"
+  },
+  "typescript": {
+   "ran": "2026-11-28T18:29:11Z",
+   "tests": "all"
+  },
+  "v": {
+   "ran": "2026-11-28T18:20:33Z",
+   "tests": "all"
+  },
+  "zig": {
+   "ran": "2026-11-28T18:19:38Z",
+   "tests": "all"
+  }
+ }
+}

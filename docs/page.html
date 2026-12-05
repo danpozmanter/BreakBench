@@ -610,7 +610,7 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
   const probs = D.problems;
   const meta = document.getElementById("meta");
   [["Languages", D.languages.length], ["Tests", probs.length],
-    ...Object.entries(CAT).map(([c, name]) => [name, probs.filter((p) => p.category === c).length]), ["Run", D.date]]
+    ...Object.entries(CAT).map(([c, name]) => [name, probs.filter((p) => p.category === c).length]), ["Last run", D.date]]
     .forEach(([k, v]) => meta.append(el("span", {}, k + " ", el("b", { text: String(v) }))));
 
   const pct = (v) => v.toFixed(1) + "%";
@@ -640,7 +640,7 @@ pre { margin: 0; white-space: pre-wrap; word-break: break-word; max-height: 9.5e
     : L.categories[k] ? share(L.categories[k]) : L.modes[k] ? share(L.modes[k]) : -1;
   // The name links to the language's homepage; the line below it to its source repository, where public.
   const langCell = (L) => el("td", { class: "lang" }, L.homepage ? el("a", { class: "home", href: L.homepage, target: "_blank", rel: "noopener", title: L.name + " homepage", text: L.name }) : L.name,
-    el("span", { class: "ver", title: shortVersion(L.id, L.version) }, shortVersion(L.id, L.version), L.repository ? " " : null,
+    el("span", { class: "ver", title: shortVersion(L.id, L.version) + (L.ran ? ", run " + L.ran : "") }, shortVersion(L.id, L.version), L.repository ? " " : null,
       L.repository ? el("a", { class: "src", href: L.repository, target: "_blank", rel: "noopener", title: L.name + " source repository", text: "source" }) : null));
   const sortKeys = { ranking: "score", details: "score", layers: "score", "modes-table": "score" };
   // One sortable table of languages: each column is [key, heading, description, cell].

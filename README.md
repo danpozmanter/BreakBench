@@ -164,7 +164,9 @@ Requires `docker`, `docker compose` and [`uv`](https://docs.astral.sh/uv/).
     uv run bench.py --audit                     # list N/A claims a program elsewhere contradicts
 
 Each full run writes a folder named for its start time, `results/YYYY-MM-DDTHHMMSSZ/`, holding raw
-results in `raw/` and the ranking in `results.json`. Partial runs update the newest folder. The site goes to `docs/index.html`.
+results in `raw/` and the ranking in `results.json`. Partial runs update the newest folder. Each
+language run stamps its finish time into `results/metadata.json`; the rankings and the site take
+their run dates from it. The site goes to `docs/index.html`.
 
 ## Layout
 

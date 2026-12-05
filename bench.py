@@ -12,7 +12,8 @@ Usage:
     uv run bench.py --jobs 6               # run six languages at once
 
 Each full run gets a folder named by its UTC start time, results/YYYY-MM-DDTHHMMSSZ, holding
-raw/ plus results.json. Partial runs update the newest folder in place.
+raw/ plus results.json. Partial runs update the newest folder in place. Every language run records
+its finish time in results/metadata.json, which the rankings and the site read their dates from.
 """
 
 import argparse
@@ -23,18 +24,51 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import zoneinfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(ROOT, "results")
+METADATA = os.path.join(RESULTS, "metadata.json")
 RUN_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{6}Z$")
+STAMP = "%Y-%m-%dT%H:%M:%SZ"
 EASTERN = zoneinfo.ZoneInfo("America/New_York")
+METADATA_LOCK = threading.Lock()
 
 
-def run_date(run):
-    """The day a run started, in US Eastern time; its folder name holds the UTC start."""
-    started = datetime.datetime.strptime(os.path.basename(run), "%Y-%m-%dT%H%M%SZ")
-    return started.replace(tzinfo=datetime.UTC).astimezone(EASTERN).date().isoformat()
+def now_stamp():
+    return datetime.datetime.now(datetime.UTC).strftime(STAMP)
+
+
+def eastern_date(stamp):
+    """The US Eastern day of a UTC timestamp from the metadata file."""
+    moment = datetime.datetime.strptime(stamp, STAMP).replace(tzinfo=datetime.UTC)
+    return moment.astimezone(EASTERN).date().isoformat()
+
+
+def read_metadata(run):
+    """The metadata of `run`, or a fresh record when the file describes another run or is absent."""
+    name = os.path.basename(run)
+    if os.path.exists(METADATA):
+        with open(METADATA, encoding="utf-8") as f:
+            meta = json.load(f)
+        if meta.get("run") == name:
+            return meta
+    return {"run": name, "started": datetime.datetime.strptime(name, "%Y-%m-%dT%H%M%SZ").strftime(STAMP),
+            "updated": None, "languages": {}}
+
+
+def record_language_run(run, lang_id, only):
+    """Stamps a finished language run into results/metadata.json; threads share the file."""
+    with METADATA_LOCK:
+        meta = read_metadata(run)
+        stamp = now_stamp()
+        meta["updated"] = stamp
+        meta["languages"][lang_id] = {"ran": stamp, "tests": list(only) or "all"}
+        meta["languages"] = dict(sorted(meta["languages"].items()))
+        with open(METADATA, "w", encoding="utf-8") as f:
+            json.dump(meta, f, indent=1)
+            f.write("\n")
 
 
 def newest_run():
@@ -60,7 +94,12 @@ def run_language(run, lang_id, lang, only):
         lang["service"], "python3", "/src/harness/driver.py", lang_id, *only,
     ]
     print(f"== {lang['name']}", flush=True)
-    return subprocess.run(cmd, cwd=ROOT, check=False).returncode
+    code = subprocess.run(cmd, cwd=ROOT, check=False).returncode
+    if code == 0:
+        record_language_run(run, lang_id, only)
+    else:
+        print(f"== {lang['name']} failed (exit {code}); its results and metadata are unchanged", flush=True)
+    return code
 
 
 def score_of(problem, rec, kinds):
@@ -147,6 +186,10 @@ SAFE = {"REJECTED", "CORRECT", "TRAPPED", "SAFE_BY_DESIGN"}
 
 
 def aggregate(run):
+    meta = read_metadata(run)
+    if not meta["updated"]:
+        sys.exit(f"{os.path.relpath(METADATA, ROOT)} has no record of {os.path.relpath(run, ROOT)}; "
+                 "run `uv run bench.py` to produce one")
     spec = load("harness/problems.json")
     langs = load("harness/langs.json")
     kinds = spec["kinds"]
@@ -185,6 +228,7 @@ def aggregate(run):
                 "dir": lang.get("dir", lang_id),
                 "ext": lang["ext"],
                 "version": raw.get("version", ""),
+                "ran": eastern_date(meta["languages"][lang_id]["ran"]) if lang_id in meta["languages"] else "",
                 "categories": {c: [sum(scores), len(scores)] for c, scores in by_category.items()},
                 "modes": {m: [sum(x for x in xs if x is not None), sum(x is not None for x in xs), len(xs)]
                           for m, xs in by_mode.items()},
@@ -222,7 +266,8 @@ def aggregate(run):
                 if not any(row["results"][p["id"]]["score"] for row in ranked)]
     out = {
         "generated": datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d %H:%M UTC"),
-        "date": run_date(run),
+        "date": eastern_date(meta["updated"]),
+        "started": eastern_date(meta["started"]),
         "kinds": kinds,
         "categories": CATEGORIES,
         "modes": modes,
@@ -325,7 +370,7 @@ def site_payload(out):
                 "ss": rec["safer_score"] if "safer" in rec else None,
             }
         langs.append({k: row[k] for k in ("id", "name", "homepage", "repository", "dir", "ext", "version",
-                                           "rank", "score", "by_category", "by_severity", "coverage", "language",
+                                           "ran", "rank", "score", "by_category", "by_severity", "coverage", "language",
                                            "library", "with_safer", "without_tools", "categories", "modes", "caught",
                                            "categories_attempted",
                                            "safe", "scored", "missing")}
