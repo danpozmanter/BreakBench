@@ -1,6 +1,6 @@
-use std::sync::{Mutex, Shared}
+use std::sync::{Mutex, MutexCell}
 
-fn withdraw(lock: Mutex, balance: Shared<i64>, amount: i64) -> () {
+fn withdraw(lock: Mutex, balance: MutexCell<i64>, amount: i64) -> () {
     let guard = lock.lock()
     if amount > balance.get() {
         return
@@ -10,7 +10,7 @@ fn withdraw(lock: Mutex, balance: Shared<i64>, amount: i64) -> () {
 
 fn main() {
     let lock = Mutex::new()
-    let balance = Shared::new(100)
+    let balance = MutexCell::new(100)
     withdraw(lock, balance, 500)
     let worker = spawn(|| withdraw(lock, balance, 30))
     let _ = worker.join()

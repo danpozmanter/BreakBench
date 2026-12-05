@@ -12,5 +12,5 @@ fn main() {
     let id = env::args()[0].to_i64().unwrap()
     let u = find_user(id)
     println(f"{u.name.len()}") // BREAK!
-    println(f"{u}")
+    println(f"{u:?}")
 }

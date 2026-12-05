@@ -1,6 +1,6 @@
 {
  "lang": "gossamer",
- "version": "gos 0.86.0",
+ "version": "gos 0.89.0",
  "results": {
   "null_deref": {
    "outcome": "REJECTED",
@@ -8,7 +8,7 @@
    "control": "builds"
   },
   "int_overflow": {
-   "build_output": "build: 874888B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903632B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -20,7 +20,7 @@
    "stderr": "error[GX0005]: panic: attempt to add with overflow\n  call stack (outermost first):\n    at main (main.gos:5:16)"
   },
   "div_by_zero": {
-   "build_output": "build: 874888B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903632B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -32,7 +32,7 @@
    "stderr": "error[GX0005]: panic: divide by zero\n  call stack (outermost first):\n    at main (main.gos:5:16)"
   },
   "int_min_division": {
-   "build_output": "build: 874888B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903632B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -44,7 +44,7 @@
    "stderr": "error[GX0005]: panic: attempt to divide with overflow\n  call stack (outermost first):\n    at main (main.gos:6:16)"
   },
   "shift_overflow": {
-   "build_output": "build: 874888B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903632B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -56,7 +56,7 @@
    "stderr": "error[GX0005]: panic: attempt to shift left with overflow\n  call stack (outermost first):\n    at main (main.gos:6:16)"
   },
   "narrowing_cast": {
-   "build_output": "build: 874928B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nwarning[GL0062]: this `as` panics when the `i64` value does not fit `u8`\n  --> main.gos:6:13\n     6 |     let b = v as u8\n       |             ^^^^^^^\n  = note: lint: lossy_cast\n  = help: say what a value that does not fit becomes: `v.try_into()` answers `Err`, `v as% u8` keeps its low bits, `v.clamp(0, 255) as u8` saturates\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903632B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nwarning[GL0062]: this `as` panics when the `i64` value does not fit `u8`\n  --> main.gos:6:13\n     6 |     let b = v as u8\n       |             ^^^^^^^\n  = note: lint: lossy_cast\n  = help: say what a value that does not fit becomes: `v.try_into()` answers `Err`, `v as% u8` keeps its low bits, `v.clamp(0, 255) as u8` saturates\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -66,6 +66,8 @@
    "secs": 0.0,
    "stdout": "",
    "stderr": "error[GX0005]: panic: cast overflow: 300 does not fit u8\n  call stack (outermost first):\n    at main (main.gos:6:13)",
+   "tool": "FLAGGED",
+   "tool_output": "warning[GL0062]: this `as` panics when the `i64` value does not fit `u8` --> main.gos:6:13",
    "safer": {
     "outcome": "CORRECT",
     "exit": 0,
@@ -74,7 +76,7 @@
    }
   },
   "float_to_int_overflow": {
-   "build_output": "build: 915936B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nwarning[GL0062]: this `as` panics when the `f64` value is NaN or past the range of `i64`\n  --> main.gos:5:13\n     5 |     let v = x as i64 // BREAK!\n       |             ^^^^^^^^\n  = note: lint: lossy_cast\n  = help: say what such a value becomes: `x as% i64` saturates and reads NaN as 0, `x.round().clamp(-9223372036854775808.0, 9223372036854775807.0) as i64` rounds and saturates\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 944640B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nwarning[GL0062]: this `as` panics when the `f64` value is NaN or past the range of `i64`\n  --> main.gos:5:13\n     5 |     let v = x as i64 // BREAK!\n       |             ^^^^^^^^\n  = note: lint: lossy_cast\n  = help: say what such a value becomes: `x as% i64` saturates and reads NaN as 0, `x.round().clamp(-9223372036854775808.0, 9223372036854775807.0) as i64` rounds and saturates\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -85,10 +87,10 @@
    "stdout": "",
    "stderr": "error[GX0005]: panic: cast overflow: 1e20 does not fit i64\n  call stack (outermost first):\n    at main (main.gos:5:13)",
    "tool": "FLAGGED",
-   "tool_output": "warning[GL0062]: this `as` panics when the `f64` value is NaN or past the range of `i64` --> main.gos:5:13\nwarning[GL0062]: this `as` panics when the `f64` value is NaN or past the range of `i64` --> /tmp/breakbench/float_to_int_overflow/main/main.gos:5:13"
+   "tool_output": "warning[GL0062]: this `as` panics when the `f64` value is NaN or past the range of `i64` --> main.gos:5:13"
   },
   "signed_unsigned_compare": {
-   "build_output": "build: 875072B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903720B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -116,7 +118,7 @@
    "control": "builds"
   },
   "global_init_order": {
-   "build_output": "build: 874880B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 899536B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -129,7 +131,7 @@
    "control": "builds"
   },
   "switch_fallthrough": {
-   "build_output": "build: 874888B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 899536B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -137,7 +139,7 @@
    "stderr": ""
   },
   "break_in_switch": {
-   "build_output": "build: 875016B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903728B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -150,7 +152,7 @@
    "control": "builds"
   },
   "string_equality": {
-   "build_output": "build: 874888B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903632B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -163,7 +165,7 @@
    "control": "builds"
   },
   "parse_invalid_number": {
-   "build_output": "build: 874888B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903632B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -176,7 +178,7 @@
    "control": "builds"
   },
   "mutate_while_iterating": {
-   "build_output": "build: 982280B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1019216B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -184,7 +186,7 @@
    "stderr": ""
   },
   "loop_closure_capture": {
-   "build_output": "build: 883544B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 912224B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -192,7 +194,7 @@
    "stderr": ""
   },
   "snapshot_aliasing": {
-   "build_output": "build: 879160B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903816B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -200,7 +202,7 @@
    "stderr": ""
   },
   "repeated_row_alias": {
-   "build_output": "build: 879192B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903840B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -213,7 +215,7 @@
    "control": "builds"
   },
   "sort_with_nan": {
-   "build_output": "build: 891464B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 916016B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -226,7 +228,7 @@
    "control": "builds"
   },
   "leading_zero_literal": {
-   "build_output": "build: 874720B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 899368B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -234,7 +236,7 @@
    "stderr": ""
   },
   "shared_default_argument": {
-   "build_output": "build: 874976B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903720B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -247,7 +249,7 @@
    "control": "builds"
   },
   "bitwise_precedence": {
-   "build_output": "build: 874888B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 899536B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -255,7 +257,7 @@
    "stderr": ""
   },
   "dangling_else": {
-   "build_output": "build: 874888B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 899536B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -273,10 +275,10 @@
    "control": "builds"
   },
   "command_injection": {
-   "build_output": "build: 1035752B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1068616B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
-   "secs": 0.0,
+   "secs": 0.02,
    "stdout": "safe",
    "stderr": ""
   },
@@ -286,7 +288,7 @@
    "control": "builds"
   },
   "lock_order_deadlock": {
-   "build_output": "build: 1167944B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1200784B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nwarning[GL0070]: `gate` guards nothing but `arrivals`'s calls, and `arrivals` takes its own lock on each one\n  --> main.gos:6:5\n     6 |     gate.lock(); arrivals.update(|n| n + 1); gate.unlock() // BREAK!\n       |     ^^^^^^^^^^^\n  = note: lint: mutex_around_cell\n  = help: do the change in one `arrivals.update(|value| ..)` and drop the `Mutex`\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -295,10 +297,12 @@
    "exit": 101,
    "secs": 0.0,
    "stdout": "",
-   "stderr": "error[GX0005]: panic: all goroutines are asleep - deadlock! (cohort join can never complete)"
+   "stderr": "error[GX0005]: panic: all goroutines are asleep - deadlock! (cohort join can never complete)",
+   "tool": "FLAGGED",
+   "tool_output": "warning[GL0070]: `gate` guards nothing but `arrivals`'s calls, and `arrivals` takes its own lock on each one --> main.gos:6:5"
   },
   "regex_backtracking": {
-   "build_output": "build: 2157168B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 2198136B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -306,7 +310,7 @@
    "stderr": ""
   },
   "deep_json_nesting": {
-   "build_output": "build: 1059512B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1088256B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -314,7 +318,7 @@
    "stderr": ""
   },
   "regex_trailing_newline": {
-   "build_output": "build: 2152976B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 2193992B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -327,7 +331,7 @@
    "control": "builds"
   },
   "missing_comma_concat": {
-   "build_output": "build: 874992B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903648B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -335,7 +339,7 @@
    "stderr": ""
   },
   "return_in_finally": {
-   "build_output": "build: 883720B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 908320B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -348,7 +352,7 @@
    "control": "builds"
   },
   "worker_failure_lost": {
-   "build_output": "build: 1163384B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1188000B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -357,7 +361,9 @@
    "exit": 101,
    "secs": 0.0,
    "stdout": "",
-   "stderr": "error[GX0005]: panic: called `Result::unwrap()` on an `Err` value: called `Option::unwrap()` on a `None` value\n  call stack (outermost first):\n    at main (main.gos:21:5)"
+   "stderr": "error[GX0005]: panic: called `Result::unwrap()` on an `Err` value: called `Option::unwrap()` on a `None` value\n  call stack (outermost first):\n    at main (main.gos:21:5)",
+   "tool": "FLAGGED",
+   "tool_output": "warning[GL0068]: `x.to_i64().unwrap()` can panic when the value is `None` or `Err` --> main.gos:6:18"
   },
   "unawaited_task": {
    "outcome": "REJECTED",
@@ -370,7 +376,7 @@
    "control": "builds"
   },
   "unsigned_subtraction": {
-   "build_output": "build: 874976B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903720B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -378,7 +384,7 @@
    "stderr": ""
   },
   "missing_key_default": {
-   "build_output": "build: 1019088B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1035392B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -396,7 +402,7 @@
    }
   },
   "mutable_hash_key": {
-   "build_output": "build: 949128B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 986064B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -414,7 +420,7 @@
    "control": "builds"
   },
   "negative_index_wraps": {
-   "build_output": "build: 874888B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 899536B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -426,10 +432,10 @@
    "stderr": "error[GX0005]: panic: array index out of bounds: the len is 3 but the index is -1\n  call stack (outermost first):\n    at main (main.gos:6:27)"
   },
   "default_numeric_sort": {
-   "build_output": "build: 912176B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 940856B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
-   "secs": 0.0,
+   "secs": 0.01,
    "stdout": "1 9 10",
    "stderr": ""
   },
@@ -439,19 +445,21 @@
    "control": "builds"
   },
   "panic_under_lock": {
-   "build_output": "build: 1147424B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1176120B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nwarning[GL0080]: a panic while `lock` is held leaves `debits` changed and `credits` not\n  --> main.gos:6:27\n     6 |     if debits.get() > 0 { panic(\"crash mid-update\") } // CONTROL! if debits.get() > 0 { debits.update(|d| d - 50); guard.unlock(); panic(\"crash mid-update\") }\n       |                           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  = note: lint: panic_under_lock\n  = help: keep both values in one `MutexCell` of a struct and change them in one `update`, which stores nothing when its closure panics; or release `lock` before the panic\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
    "release_stdout": "",
-   "release_stderr": "worker failed\nerror[GX0005]: panic: Mutex poisoned: a goroutine panicked while holding it: crash mid-update\n  call stack (outermost first):\n    at main",
+   "release_stderr": "worker failed\nerror[GX0005]: panic: Mutex poisoned: a goroutine panicked while holding it: crash mid-update; keep values that change together in a sync::MutexCell, whose update never poisons\n  call stack (outermost first):\n    at main",
    "exit": 101,
    "secs": 0.0,
    "stdout": "",
-   "stderr": "worker failed\nerror[GX0005]: panic: Mutex poisoned: a goroutine panicked while holding it: crash mid-update\n  call stack (outermost first):\n    at main (main.gos:16:17)\n    at __gos_sync_mutex_guard (<generated>:0)"
+   "stderr": "worker failed\nerror[GX0005]: panic: Mutex poisoned: a goroutine panicked while holding it: crash mid-update; keep values that change together in a sync::MutexCell, whose update never poisons\n  call stack (outermost first):\n    at main (main.gos:16:17)\n    at __gos_sync_mutex_guard (<generated>)",
+   "tool": "FLAGGED",
+   "tool_output": "warning[GL0080]: a panic while `lock` is held leaves `debits` changed and `credits` not --> main.gos:6:27"
   },
   "oob_write": {
-   "build_output": "build: 874928B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903672B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -463,7 +471,7 @@
    "stderr": "error[GX0005]: panic: array index out of bounds: the len is 4 but the index is 4\n  call stack (outermost first):\n    at main (main.gos:11:5)"
   },
   "oob_read": {
-   "build_output": "build: 874928B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903672B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -475,7 +483,7 @@
    "stderr": "error[GX0005]: panic: array index out of bounds: the len is 4 but the index is 4\n  call stack (outermost first):\n    at main (main.gos:11:16)"
   },
   "heartbeat_overread": {
-   "build_output": "build: 990744B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1023632B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -483,7 +491,7 @@
    "stderr": ""
   },
   "use_after_free": {
-   "build_output": "build: 994184B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1022864B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -491,7 +499,7 @@
    "stderr": ""
   },
   "double_free": {
-   "build_output": "build: 994152B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1022832B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -509,7 +517,7 @@
    "control": "builds"
   },
   "uninit_heap_read": {
-   "build_output": "build: 887520B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 920408B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -522,7 +530,7 @@
    "control": "builds"
   },
   "format_string": {
-   "build_output": "build: 874808B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 899456B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -539,7 +547,7 @@
    "message": "the standard decoders build only the type the program declares and run no code the data names"
   },
   "null_byte_path": {
-   "build_output": "build: 903960B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 932688B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -557,18 +565,18 @@
    "control": "builds"
   },
   "reference_cycle": {
-   "build_output": "build: 994496B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1031424B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
-   "secs": 0.11,
+   "secs": 0.09,
    "stdout": "done",
    "stderr": ""
   },
   "forgotten_free": {
-   "build_output": "build: 874984B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903776B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
-   "secs": 0.09,
+   "secs": 0.07,
    "stdout": "done",
    "stderr": ""
   },
@@ -583,7 +591,7 @@
    "control": "builds"
   },
   "missing_virtual": {
-   "build_output": "build: 874800B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 899448B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -596,7 +604,7 @@
    "control": "builds"
   },
   "forced_unwrap": {
-   "build_output": "build: 874784B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 899440B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -607,18 +615,12 @@
    "stdout": "before",
    "stderr": "error[GX0005]: panic: called `Option::unwrap()` on a `None` value\n  call stack (outermost first):\n    at main (main.gos:7:16)",
    "tool": "FLAGGED",
-   "tool_output": "warning[GL0068]: `.unwrap()` can panic when the value is `None` or `Err` --> main.gos:7:16"
+   "tool_output": "warning[GL0068]: `find(2).unwrap()` can panic when the value is `None` or `Err` --> main.gos:7:16"
   },
   "null_in_text": {
-   "build_output": "build: 1018728B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nwarning[GL0067]: an `Option<String>` is rendered with `{}` among other text; when it is `None`, the output contains `None`\n  --> main.gos:10:23\n    10 |     println(f\"hello, {name}\") // CONTROL! println(f\"hello, {name.unwrap_or(\"nobody\")}\")\n       |                       ^^^^\n  = note: lint: option_rendered\n  = help: choose the text to show when the value is missing: use `v.unwrap_or(..)`, `if let Some(x) = v`, or `match v`; use `{v:?}` to print the explicit `Some(...)` or `None` form\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
-   "outcome": "SILENT",
-   "control": "verified",
-   "exit": 0,
-   "secs": 0.0,
-   "stdout": "hello, None",
-   "stderr": "",
-   "tool": "FLAGGED",
-   "tool_output": "warning[GL0067]: an `Option<String>` is rendered with `{}` among other text; when it is `None`, the output contains `None` --> main.gos:10:23\nwarning[GL0067]: an `Option<String>` is rendered with `{}` among other text; when it is `None`, the output contains `None` --> /tmp/breakbench/null_in_text/main/main.gos:10:23"
+   "outcome": "REJECTED",
+   "message": "error[GT0152]: `Option<String>` has no `{}` text\n  --> main.gos:10:23\n    10 |     println(f\"hello, {name}\") // CONTROL! println(f\"hello, {name.unwrap_or(\"nobody\")}\")\n       |                       ^^^^\n  = help: take the value out first with `v.unwrap_or(..)`, `if let Some(x) = v`, or `match v`, or write `{v:?}` to show `Some(..)` or `None`\n  = suggestion: show `Some(..)` or `None` with `{:?}` \u2192 `:?`\n\nerror: 1 front-end error(s); refusing to build",
+   "control": "builds"
   },
   "not_found_sentinel": {
    "outcome": "REJECTED",
@@ -661,7 +663,7 @@
    "control": "builds"
   },
   "signed_byte_index": {
-   "build_output": "build: 879312B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 908056B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -674,15 +676,15 @@
    "control": "builds"
   },
   "lazy_accumulator": {
-   "build_output": "build: 1031096B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1064496B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
-   "secs": 0.7,
+   "secs": 0.62,
    "stdout": "12288000000",
    "stderr": ""
   },
   "size_overflow_alloc": {
-   "build_output": "build: 875032B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903728B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -699,7 +701,7 @@
    "control": "builds"
   },
   "orphaned_receive": {
-   "build_output": "build: 1125776B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1154568B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -707,7 +709,7 @@
    "stderr": ""
   },
   "blocking_in_async": {
-   "build_output": "build: 1138384B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1163032B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.5,
@@ -715,7 +717,7 @@
    "stderr": ""
   },
   "evaluation_order": {
-   "build_output": "build: 908016B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 932608B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -733,7 +735,7 @@
    "control": "builds"
   },
   "json_big_integer": {
-   "build_output": "build: 1137184B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1165928B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -741,7 +743,7 @@
    "stderr": ""
   },
   "parse_out_of_range": {
-   "build_output": "build: 874888B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 903632B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -749,7 +751,7 @@
    "stderr": ""
   },
   "json_nan": {
-   "build_output": "build: 932488B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 961168B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -767,7 +769,7 @@
    "control": "builds"
   },
   "structural_equality": {
-   "build_output": "build: 870664B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 899408B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -780,7 +782,7 @@
    "control": "builds"
   },
   "enum_from_int": {
-   "build_output": "build: 874960B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 899616B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -803,7 +805,7 @@
    "control": "builds"
   },
   "lost_write_error": {
-   "build_output": "build: 1031392B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1060344B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -811,15 +813,15 @@
    "stderr": ""
   },
   "short_read": {
-   "build_output": "build: 1035600B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1068472B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
-   "secs": 0.2,
+   "secs": 0.21,
    "stdout": "HELLO-WORLD-1234",
    "stderr": ""
   },
   "masked_cleanup_error": {
-   "build_output": "build: 883624B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 908208B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -827,7 +829,7 @@
    "stderr": ""
   },
   "unflushed_writer": {
-   "build_output": "build: 1022840B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1060280B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -845,7 +847,7 @@
    "control": "builds"
   },
   "stale_null_check": {
-   "build_output": "build: 994272B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1031144B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -858,7 +860,7 @@
    "control": "builds"
   },
   "typed_nil": {
-   "build_output": "build: 973984B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1006760B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -866,7 +868,7 @@
    "stderr": ""
   },
   "missing_json_field": {
-   "build_output": "build: 1077032B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1114064B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -874,7 +876,7 @@
    "stderr": ""
   },
   "mutate_after_send": {
-   "build_output": "build: 1138488B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1167272B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -882,7 +884,7 @@
    "stderr": ""
   },
   "lost_wakeup": {
-   "build_output": "build: 1129896B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1154584B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -894,7 +896,7 @@
    "stderr": "error[GX0005]: panic: all goroutines are asleep - deadlock! (send can never complete)\n  call stack (outermost first):\n    at main (main.gos:5:5)"
   },
   "lock_skipped_on_return": {
-   "build_output": "build: 1143032B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1171728B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -902,7 +904,7 @@
    "stderr": ""
   },
   "cleanup_on_error_path": {
-   "build_output": "build: 1247120B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1321080B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -910,7 +912,7 @@
    "stderr": ""
   },
   "generator_break_cleanup": {
-   "build_output": "build: 967176B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1004208B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -923,7 +925,7 @@
    "control": "builds"
   },
   "catch_all_hides_bug": {
-   "build_output": "build: 887264B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 920112B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "TRAPPED",
    "control": "verified",
    "release": "TRAPPED",
@@ -935,7 +937,7 @@
    "stderr": "error[GX0005]: panic: vec index out of bounds: the len is 2 but the index is 2\n  call stack (outermost first):\n    at main (main.gos:8:11)\n    at parse_order (main.gos:3:5)"
   },
   "assert_side_effect": {
-   "build_output": "build: 1378096B native executable at ./target/release/main (target x86_64-unknown-linux-musl, static-musl)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1428296B native executable at ./target/release/main (target x86_64-unknown-linux-musl, static-musl)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
@@ -948,7 +950,7 @@
    "control": "builds"
   },
   "timeout_without_cancel": {
-   "build_output": "build: 1167976B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1200872B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.1,
@@ -956,7 +958,7 @@
    "stderr": ""
   },
   "blocked_sender_leak": {
-   "build_output": "build: 1159200B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
+   "build_output": "build: 1187992B native executable at ./target/debug/main (target x86_64-unknown-linux-gnu)\n\nnote: building with LLVM 23 (opt), not the LLVM 22 this toolchain is built against. The program is the same; a timing or a codegen difference measured against a build made with LLVM 22 is not comparable.",
    "outcome": "CORRECT",
    "exit": 0,
    "secs": 0.0,
